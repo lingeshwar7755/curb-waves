@@ -1,0 +1,15 @@
+{
+  "installCommand": "npm install",
+  "buildCommand": "npm run build --workspace client",
+  "outputDirectory": "client/dist",
+  "rewrites": [
+    { "source": "/auth/:path*", "destination": "/api/auth/:path*" },
+    { "source": "/market/:path*", "destination": "/api/market/:path*" },
+    { "source": "/wallet/:path*", "destination": "/api/wallet/:path*" },
+    { "source": "/court/:path*", "destination": "/api/court/:path*" },
+    { "source": "/roast/:path*", "destination": "/api/roast/:path*" },
+    { "source": "/profile/:path*", "destination": "/api/profile/:path*" },
+    { "source": "/health", "destination": "/api/health" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}
