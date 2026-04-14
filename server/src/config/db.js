@@ -6,7 +6,7 @@ let mongoServer = null;
 export async function connectDatabase(mongoUri) {
   mongoose.set("strictQuery", true);
   
-  if (mongoUri === "mongodb://127.0.0.1:27017/curbwave") {
+  if (mongoUri === "mongodb://127.0.0.1:27017/curbwave" && process.env.NODE_ENV !== "production") {
     try {
       await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 2000 });
       console.log(`Connected to local MongoDB at ${mongoUri}`);
